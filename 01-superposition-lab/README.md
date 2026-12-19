@@ -1,30 +1,53 @@
 # 01 — Superposition Lab: Single-Qubit Hadamard Experiment
 
-## Abstract
-This experiment verifies the probabilistic behavior of a single qubit prepared in a superposition state. A Hadamard gate is applied to a qubit initialized in the $|0\rangle$ state, and the resulting state is measured over 1,000 independent shots using the Qiskit Aer simulator.
+## What I wanted to test
+Does a Hadamard gate really put a qubit into superposition, where measuring it gives 0 and 1 with equal chance?
 
-## 1. Objective
-To demonstrate that a Hadamard gate transforms a deterministic classical state into a quantum superposition state with equal measurement probabilities for $|0\rangle$ and $|1\rangle$.
+My prediction before running:
+P(0) = 50%, P(1) = 50%
 
-## 2. Theoretical Background
-A qubit initialized in $|0\rangle$ is transformed by the Hadamard gate as:
+## Method
+Circuit: 1 Qubit -> H Gate -> Measure
+Simulator: Qiskit Aer (ideal, noiseless)
+Shots: 1000
 
-H|0> = (|0> + |1>) / √2
+    qc = QuantumCircuit(1, 1)
+    qc.h(0)
+    qc.measure(0, 0)
 
-The theoretical measurement probabilities are:
+I ran this in Google Colab. Qiskit version I used: check with !pip show qiskit in notebook.
 
-- P(0) = 0.50
-- P(1) = 0.50
+## Results
 
-## 3. Method
+| Outcome | Count | Observed | Predicted |
+|---------|-------|----------|-----------|
+| 0 | 507 | 50.7% | 50.0% |
+| 1 | 493 | 49.3% | 50.0% |
 
-Circuit: 1 Qubit → H Gate → Measurement
+![Result Histogram](./result.png)
 
-Simulator: Qiskit Aer Simulator  
-Shots: 1,000  
-Backend: Ideal, noiseless simulation
+## What I learned from the result
+At first I thought 50.7% meant my experiment was wrong, because I expected exactly 50%.
+Then I checked: with only 1000 shots, some random variation is normal.
+Rough estimate: sigma = sqrt(0.5 * 0.5 / 1000) = 1.58%. My result is only 0.7% away from theory, so it is within 1 sigma. So it matches theory.
 
-```python
-qc = QuantumCircuit(1, 1)
-qc.h(0)
-qc.measure(0, 0)
+## What this does NOT prove
+- This does not prove anything about real hardware. This was only an ideal simulator.
+- This does not prove the qubit was in superposition before measurement in a philosophical sense. It only shows the measurement statistics match the superposition prediction.
+
+## What went wrong / What confused me
+- First run: I forgot qc.measure(), so I got no counts. Added it and re-ran.
+- I was confused why it was not exactly 50/50 until I learned about shot noise.
+
+## Limitations
+- Ideal simulation only, no noise, no decoherence.
+- Only 1000 shots, so precision is limited.
+
+## Next step
+Try the same circuit with a noise model in Aer, and see how the numbers change.
+
+## How to run
+Open superposition-lab.ipynb in Colab -> Run all cells.
+
+## Tools
+Python, Qiskit, Qiskit Aer, Google Colab
