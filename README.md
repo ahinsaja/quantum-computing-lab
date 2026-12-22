@@ -11,8 +11,8 @@ To build strong fundamentals in quantum computing through 9 practical projects �
 | # | Project | Concept | Status |
 |---|---------|---------|--------|
 | 01 | [Superposition Lab](./01-superposition-lab) | H gate, measurement, probability | ✅ Done |
-| 02 | [Bell State Entanglement](./02-bell-state-entanglement) | H + CNOT, 00 and 11 correlation | ⏳ Next |
-| 03 | [Quantum Teleportation](./03-quantum-teleportation) | Send qubit state using entanglement | ⏳ Todo |
+| 02 | [Bell State Entanglement](./02-bell-state-entanglement) | H + CNOT, 00 and 11 correlation | ✅ Done |
+| 03 | [Quantum Teleportation](./03-quantum-teleportation) | Send qubit state using entanglement | ⏳ Next |
 | 04 | [Deutsch-Jozsa Algorithm](./04-deutsch-jozsa-algorithm) | First quantum speedup proof | ⏳ Todo |
 | 05 | [Grover Search](./05-grover-search) | Quantum vs classical search | ⏳ Todo |
 | 06 | [QFT + Phase Estimation](./06-qft-phase-estimation) | Core math for Shor algorithm | ⏳ Todo |
